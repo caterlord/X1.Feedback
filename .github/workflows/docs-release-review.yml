@@ -1,0 +1,21 @@
+name: Docs release review
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Published stable release tag to review
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease)
+    uses: caterlord/X1.Doc/.github/workflows/docs-release-review.yml@main
+    with:
+      release-tag: ${{ inputs.release-tag || github.event.release.tag_name }}
